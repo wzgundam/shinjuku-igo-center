@@ -46,6 +46,11 @@ window.CAMP_DATA = {
   },
   "photos": [
     { "src": "images/camp/camp_banquet.jpg", "caption": "みんなで囲む夕食交流会" },
+    { "src": "images/camp/camp_hall.jpg", "caption": "広い対局室で一斉に対局" },
+    { "src": "images/camp/camp_match1.jpg", "caption": "思わず頭を抱える熱戦！" },
+    { "src": "images/camp/camp_match2.jpg", "caption": "終局後は笑顔で感想戦" },
+    { "src": "images/camp/camp_night.jpg", "caption": "夜まで続く真剣勝負" },
+    { "src": "images/camp/camp_hall2.jpg", "caption": "夜の自由対局" },
     { "src": "images/camp/camp_playroom.jpg", "caption": "明るい対局ルーム" },
     { "src": "images/camp/camp_meal.jpg", "caption": "揚げたての天ぷら定食" },
     { "src": "images/camp/camp_room.jpg", "caption": "ゆったりした和室の客室" }
