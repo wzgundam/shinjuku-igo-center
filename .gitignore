@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# 元写真・案内チラシ（個人の電話番号や未加工写真を含むため公開しない）
+合宿/

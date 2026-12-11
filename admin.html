@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>更新ページ｜新宿囲碁センター</title>
+<style>
+  :root { --ink:#222; --kaya:#e9c77b; --kaya-light:#fbf3df; --green:#4caf7d; --green-dark:#2f8a5c; --red:#e0665a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif; background:#f7f4ec; color:#333; line-height:1.7; }
+  header { background:var(--ink); color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:1em; flex-wrap:wrap; }
+  header h1 { font-size:1.15rem; margin:0; }
+  header a { color:var(--kaya); }
+  .mode { font-size:.82rem; padding:.2em .9em; border-radius:999px; background:#666; }
+  .mode.on { background:var(--green); }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 80px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+  .tabs button { border:0; background:#fff; padding:.7em 1.3em; border-radius:10px 10px 0 0; font-weight:700; cursor:pointer; color:#666; font-size:.95rem; }
+  .tabs button.active { background:var(--kaya); color:var(--ink); }
+  .panel { display:none; background:#fff; border-radius:0 12px 12px 12px; padding:24px; box-shadow:0 6px 20px rgba(0,0,0,.06); }
+  .panel.active { display:block; }
+  h2 { margin:0 0 .4em; font-size:1.25rem; }
+  .help { font-size:.85rem; color:#777; margin:0 0 1.2em; }
+  label { display:block; font-weight:700; font-size:.88rem; margin:1em 0 .3em; }
+  input[type=text], input[type=date], input[type=password], select, textarea { width:100%; padding:.6em .8em; border:1px solid #d9cfb5; border-radius:8px; font:inherit; font-size:.95rem; background:#fffdf8; }
+  textarea { min-height:90px; resize:vertical; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0 1em; }
+  .btn { display:inline-block; border:0; border-radius:999px; padding:.7em 1.6em; font-weight:700; cursor:pointer; font-size:.95rem; }
+  .btn-primary { background:var(--green); color:#fff; } .btn-primary:hover { background:var(--green-dark); }
+  .btn-sub { background:#eee; color:#333; } .btn-danger { background:#fbe3e0; color:var(--red); }
+  .btn-sm { padding:.35em .9em; font-size:.82rem; }
+  .actions { display:flex; gap:.8em; flex-wrap:wrap; margin-top:1.6em; padding-top:1.2em; border-top:1px solid #eee; }
+  .list { margin:1em 0 0; padding:0; list-style:none; }
+  .list li { display:grid; grid-template-columns:1fr auto; gap:.6em; align-items:center; padding:.7em .9em; border:1px solid #eee; border-radius:10px; margin-bottom:.5em; background:#fffdf8; }
+  .list small { color:#888; }
+  .tag { display:inline-block; font-size:.72rem; padding:0 .7em; border-radius:4px; color:#fff; margin-right:.5em; background:#222; }
+  .tag.green{background:var(--green)} .tag.red{background:var(--red)} .tag.orange{background:#e8924a} .tag.blue{background:#4a90d9}
+  .photos { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-top:1em; }
+  .photo { border:1px solid #eee; border-radius:10px; overflow:hidden; background:#fffdf8; }
+  .photo img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .photo .body { padding:.5em; }
+  .photo input { font-size:.85rem; padding:.4em .5em; }
+  .photo .ops { display:flex; gap:4px; margin-top:.4em; flex-wrap:wrap; }
+  .photo.new { outline:3px solid var(--green); }
+  .drop { border:2px dashed #cdbf98; border-radius:12px; padding:2em; text-align:center; background:var(--kaya-light); cursor:pointer; }
+  .drop.over { background:#e8f6ee; border-color:var(--green); }
+  #log { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:.8em 1.4em; border-radius:10px; font-size:.9rem; max-width:90%; display:none; z-index:10; white-space:pre-line; }
+  #log.err { background:var(--red); }
+  .box { background:var(--kaya-light); border-radius:10px; padding:1em 1.2em; font-size:.88rem; }
+  .box ol { margin:.4em 0 0; padding-left:1.4em; }
+  code { background:#f0ead8; padding:0 .3em; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>新宿囲碁センター 更新ページ</h1>
+  <div><span class="mode" id="modeLabel">ダウンロード保存モード</span>　<a href="index.html" target="_blank">サイトを確認 ↗</a></div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button data-tab="news" class="active">お知らせ</button>
+    <button data-tab="guide">合宿案内</button>
+    <button data-tab="photos">合宿写真</button>
+    <button data-tab="settings">GitHub連携設定</button>
+  </div>
+
+  <!-- お知らせ -->
+  <section class="panel active" id="tab-news">
+    <h2>お知らせ</h2>
+    <p class="help">トップページの「お知らせ」欄に表示されます（新しい順・最大8件）。</p>
+    <div class="row">
+      <div><label>日付（空欄なら「随時」）</label><input type="date" id="nDate"></div>
+      <div><label>ラベル</label><input type="text" id="nTag" value="合宿" list="tagList"><datalist id="tagList"><option>合宿</option><option>教室</option><option>休業</option><option>イベント</option><option>お知らせ</option></datalist></div>
+      <div><label>ラベルの色</label><select id="nColor"><option value="orange">オレンジ</option><option value="green">緑</option><option value="red">赤</option><option value="blue">青</option><option value="black">黒</option></select></div>
+      <div><label>リンク先（任意）</label><select id="nLink"><option value="">なし</option><option value="#camp">囲碁合宿</option><option value="#classes">囲碁教室</option><option value="#price">料金・営業時間</option><option value="#access">アクセス</option></select></div>
+    </div>
+    <label>本文</label><input type="text" id="nText" placeholder="例）2027年春季合宿（4月）の参加者を募集しています。">
+    <p><button class="btn btn-sub" id="nAdd">＋ 一覧に追加</button></p>
+    <ul class="list" id="newsItems"></ul>
+    <div class="actions"><button class="btn btn-primary" data-save="news">お知らせを保存</button></div>
+  </section>
+
+  <!-- 合宿案内 -->
+  <section class="panel" id="tab-guide">
+    <h2>合宿案内</h2>
+    <p class="help">「浅間温泉 囲碁合宿」欄の内容です。毎年4月・10月の合宿ごとに書き換えてください。</p>
+
+    <div class="box"><strong>次回予告（上部の緑の枠）</strong>
+      <div class="row">
+        <div><label>表示する</label><select id="nxShow"><option value="1">表示する</option><option value="0">表示しない</option></select></div>
+        <div><label>タイトル</label><input type="text" id="nxTitle"></div>
+        <div><label>時期</label><input type="text" id="nxPeriod" placeholder="2027年4月 開催予定"></div>
+      </div>
+      <label>説明</label><input type="text" id="nxText">
+    </div>
+
+    <div class="row">
+      <div><label>状態</label><select id="gStatus"><option>募集中</option><option>準備中</option><option>終了</option></select></div>
+      <div style="grid-column:span 2"><label>タイトル</label><input type="text" id="gTitle" placeholder="第16回 浅間温泉合宿（2027年 春季）"></div>
+    </div>
+    <label>日時</label><input type="text" id="gDate" placeholder="2027年4月○日（土）13:00 〜 ○日（月）12:00">
+    <div class="row">
+      <div><label>会場名</label><input type="text" id="gPlace"></div>
+      <div><label>住所</label><input type="text" id="gAddress"></div>
+      <div><label>会場電話</label><input type="text" id="gPlaceTel"></div>
+    </div>
+    <label>参加費（1行に1項目）</label><textarea id="gFees"></textarea>
+    <label>ご案内・注意事項（1行に1項目）</label><textarea id="gNotes"></textarea>
+    <label>交通アクセス（1行に1項目）</label><textarea id="gAccess"></textarea>
+    <label>日程（1行に「日｜時間｜内容」。同じ日の2行目以降は日を空欄に）</label>
+    <textarea id="gSchedule" style="min-height:240px" placeholder="1日目（土）｜13:00〜｜入館／指導碁／自由対局&#10;｜18:00｜夕食交流会"></textarea>
+    <div class="actions"><button class="btn btn-primary" data-save="camp">合宿案内を保存</button></div>
+  </section>
+
+  <!-- 合宿写真 -->
+  <section class="panel" id="tab-photos">
+    <h2>合宿写真</h2>
+    <p class="help">写真は自動で横幅1600pxに縮小され、位置情報などの撮影データ（EXIF）は削除されます。並び順のとおりサイトに表示されます。</p>
+    <div class="drop" id="drop">📷 ここに写真をドラッグ＆ドロップ、またはクリックして選択<input type="file" id="fileIn" accept="image/*" multiple hidden></div>
+    <div class="photos" id="photoGrid"></div>
+    <div class="actions"><button class="btn btn-primary" data-save="photos">写真を保存</button></div>
+  </section>
+
+  <!-- 設定 -->
+  <section class="panel" id="tab-settings">
+    <h2>GitHub連携設定</h2>
+    <p class="help">設定すると「保存」ボタンでGitHubへ直接反映されます（GitHub Pagesで公開中のサイトに数分で反映）。設定しない場合は、更新したファイルがダウンロードされるので、手動でフォルダに上書きしてください。</p>
+    <div class="row">
+      <div><label>ユーザー名（Owner）</label><input type="text" id="sOwner" placeholder="your-name"></div>
+      <div><label>リポジトリ名</label><input type="text" id="sRepo" placeholder="shinjuku-igo-center"></div>
+      <div><label>ブランチ</label><input type="text" id="sBranch" value="main"></div>
+    </div>
+    <label>アクセストークン（Fine-grained token）</label><input type="password" id="sToken" placeholder="github_pat_...">
+    <div class="actions">
+      <button class="btn btn-primary" id="sSave">設定を保存して接続テスト</button>
+      <button class="btn btn-sub" id="sLoad">GitHubから最新データを読み込む</button>
+      <button class="btn btn-danger" id="sClear">設定を削除</button>
+    </div>
+    <div class="box" style="margin-top:1.4em">
+      <strong>トークンの作り方</strong>
+      <ol>
+        <li>GitHub → 右上アイコン → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+        <li>Repository access：<b>Only select repositories</b> でこのサイトのリポジトリだけを選択</li>
+        <li>Permissions → Repository permissions → <b>Contents：Read and write</b></li>
+        <li>作成されたトークンを上の欄に貼り付け</li>
+      </ol>
+      <p style="margin:.6em 0 0">※トークンはこのブラウザ内（localStorage）にだけ保存されます。共用パソコンでは使用後に「設定を削除」してください。</p>
+    </div>
+  </section>
+</main>
+<div id="log"></div>
+
+<script src="data/news.js"></script>
+<script src="data/camp.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  let news = JSON.parse(JSON.stringify(window.NEWS_DATA || []));
+  let camp = JSON.parse(JSON.stringify(window.CAMP_DATA || { next:{}, guide:{}, photos:[] }));
+  let pending = []; // 新しくアップロードする写真 {name, dataUrl, caption}
+
+  // ---------- 表示 ----------
+  let logTimer;
+  function log(msg, err) {
+    const el = $('log'); el.textContent = msg; el.className = err ? 'err' : ''; el.style.display = 'block';
+    clearTimeout(logTimer); logTimer = setTimeout(() => el.style.display = 'none', err ? 9000 : 4000);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + b.dataset.tab));
+  });
+
+  // ---------- GitHub ----------
+  const cfg = () => JSON.parse(localStorage.getItem('sic-gh') || '{}');
+  const ghReady = () => { const c = cfg(); return !!(c.owner && c.repo && c.token); };
+  function updateMode() {
+    const on = ghReady(); $('modeLabel').textContent = on ? 'GitHub直接反映モード' : 'ダウンロード保存モード';
+    $('modeLabel').classList.toggle('on', on);
+  }
+  async function gh(path, opts = {}) {
+    const c = cfg();
+    const url = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const res = await fetch(url + (opts.method ? '' : `?ref=${encodeURIComponent(c.branch || 'main')}`), {
+      method: opts.method || 'GET',
+      headers: { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    if (res.status === 404 && !opts.method) return null;
+    if (!res.ok) throw new Error(`GitHub ${res.status}: ${(await res.json().catch(() => ({}))).message || res.statusText}`);
+    return res.json();
+  }
+  async function ghPut(path, b64, message) {
+    const cur = await gh(path);
+    return gh(path, { method: 'PUT', body: { message, content: b64, branch: cfg().branch || 'main', ...(cur ? { sha: cur.sha } : {}) } });
+  }
+  const b64utf8 = s => { let bin = ''; new TextEncoder().encode(s).forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
+  const unb64utf8 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), ch => ch.charCodeAt(0)));
+  const parseDataJs = t => JSON.parse(t.slice(t.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+  const toJs = (name, data) => `window.${name} = ${JSON.stringify(data, null, 2)};\n`;
+
+  function download(name, blobOrText) {
+    const blob = blobOrText instanceof Blob ? blobOrText : new Blob([blobOrText], { type: 'text/javascript' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  async function saveFile(path, name, data, message) {
+    const text = toJs(name, data);
+    if (ghReady()) { await ghPut(path, b64utf8(text), message); return 'github'; }
+    download(path.split('/').pop(), text); return 'download';
+  }
+
+  // ---------- お知らせ ----------
+  function renderNews() {
+    $('newsItems').innerHTML = news.map((n, i) =>
+      `<li><div><small>${esc(n.date || '随時')}</small> <span class="tag ${esc(n.color)}">${esc(n.tag)}</span>${esc(n.text)}</div>
+       <div><button class="btn btn-sub btn-sm" data-up="${i}">↑</button> <button class="btn btn-danger btn-sm" data-del="${i}">削除</button></div></li>`).join('')
+      || '<li>お知らせはありません</li>';
+  }
+  $('nAdd').onclick = () => {
+    const text = $('nText').value.trim(); if (!text) return log('本文を入力してください', true);
+    news.unshift({ date: $('nDate').value, tag: $('nTag').value.trim() || 'お知らせ', color: $('nColor').value, text, link: $('nLink').value });
+    $('nText').value = ''; renderNews(); log('一覧に追加しました。「お知らせを保存」で反映されます。');
+  };
+  $('newsItems').onclick = e => {
+    const d = e.target.dataset;
+    if (d.del != null && confirm('このお知らせを削除しますか？')) news.splice(+d.del, 1);
+    if (d.up != null && +d.up > 0) news.splice(+d.up - 1, 0, news.splice(+d.up, 1)[0]);
+    renderNews();
+  };
+
+  // ---------- 合宿案内 ----------
+  const lines = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+  function fillGuide() {
+    const n = camp.next || {}, g = camp.guide || {};
+    $('nxShow').value = n.show === false ? '0' : '1'; $('nxTitle').value = n.title || ''; $('nxPeriod').value = n.period || ''; $('nxText').value = n.text || '';
+    $('gStatus').value = g.status || '準備中'; $('gTitle').value = g.title || ''; $('gDate').value = g.date || '';
+    $('gPlace').value = g.place || ''; $('gAddress').value = g.address || ''; $('gPlaceTel').value = g.placeTel || '';
+    $('gFees').value = (g.fees || []).join('\n'); $('gNotes').value = (g.notes || []).join('\n'); $('gAccess').value = (g.access || []).join('\n');
+    $('gSchedule').value = (g.schedule || []).map(r => [r.day, r.time, r.text].join('｜')).join('\n');
+  }
+  function readGuide() {
+    camp.next = { show: $('nxShow').value === '1', title: $('nxTitle').value.trim(), period: $('nxPeriod').value.trim(), text: $('nxText').value.trim() };
+    camp.guide = {
+      status: $('gStatus').value, title: $('gTitle').value.trim(), date: $('gDate').value.trim(),
+      place: $('gPlace').value.trim(), address: $('gAddress').value.trim(), placeTel: $('gPlaceTel').value.trim(),
+      fees: lines($('gFees').value), notes: lines($('gNotes').value), access: lines($('gAccess').value),
+      schedule: lines($('gSchedule').value).map(l => { const p = l.split(/[｜|]/); return { day: (p[0] || '').trim(), time: (p[1] || '').trim(), text: p.slice(2).join('｜').trim() }; })
+    };
+  }
+
+  // ---------- 写真 ----------
+  function renderPhotos() {
+    const cur = (camp.photos || []).map((p, i) => `<div class="photo"><img src="${esc(p.src)}" alt=""><div class="body">
+        <input type="text" value="${esc(p.caption)}" data-cap="${i}" placeholder="説明">
+        <div class="ops"><button class="btn btn-sub btn-sm" data-left="${i}">←</button><button class="btn btn-sub btn-sm" data-right="${i}">→</button><button class="btn btn-danger btn-sm" data-pdel="${i}">削除</button></div></div></div>`);
+    const neu = pending.map((p, i) => `<div class="photo new"><img src="${p.dataUrl}" alt=""><div class="body">
+        <input type="text" value="${esc(p.caption)}" data-ncap="${i}" placeholder="説明（例：夕食交流会）">
+        <div class="ops"><small style="color:var(--green-dark);font-weight:700">未保存</small><button class="btn btn-danger btn-sm" data-ndel="${i}">取消</button></div></div></div>`);
+    $('photoGrid').innerHTML = cur.concat(neu).join('');
+  }
+  $('photoGrid').oninput = e => {
+    const d = e.target.dataset;
+    if (d.cap != null) camp.photos[+d.cap].caption = e.target.value;
+    if (d.ncap != null) pending[+d.ncap].caption = e.target.value;
+  };
+  $('photoGrid').onclick = e => {
+    const d = e.target.dataset, P = camp.photos;
+    if (d.left != null && +d.left > 0) P.splice(+d.left - 1, 0, P.splice(+d.left, 1)[0]);
+    else if (d.right != null && +d.right < P.length - 1) P.splice(+d.right + 1, 0, P.splice(+d.right, 1)[0]);
+    else if (d.pdel != null) { if (!confirm('この写真をサイトから外しますか？')) return; P.splice(+d.pdel, 1); }
+    else if (d.ndel != null) pending.splice(+d.ndel, 1);
+    else return;
+    renderPhotos();
+  };
+  function resize(file) {
+    return new Promise((ok, ng) => {
+      const img = new Image(); img.onload = () => {
+        const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src); ok(c.toDataURL('image/jpeg', 0.85)); // 再エンコードで EXIF は消える
+      }; img.onerror = ng; img.src = URL.createObjectURL(file);
+    });
+  }
+  async function addFiles(files) {
+    const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+    let k = 0;
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue;
+      try { pending.push({ name: `camp_${stamp}_${++k}.jpg`, dataUrl: await resize(f), caption: '' }); }
+      catch (e) { log(`${f.name} を読み込めませんでした`, true); }
+    }
+    renderPhotos(); log(`${k} 枚追加しました。説明を入力して「写真を保存」を押してください。`);
+  }
+  const drop = $('drop');
+  drop.onclick = () => $('fileIn').click();
+  $('fileIn').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+
+  // ---------- 保存 ----------
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const kind = b.dataset.save; b.disabled = true;
+    try {
+      let how;
+      if (kind === 'news') how = await saveFile('data/news.js', 'NEWS_DATA', news, 'お知らせを更新');
+      if (kind === 'camp') { readGuide(); how = await saveFile('data/camp.js', 'CAMP_DATA', camp, '合宿案内を更新'); }
+      if (kind === 'photos') {
+        for (const p of pending) {
+          const path = 'images/camp/' + p.name;
+          if (ghReady()) { log(`アップロード中… ${p.name}`); await ghPut(path, p.dataUrl.split(',')[1], `合宿写真を追加: ${p.name}`); }
+          else download(p.name, await (await fetch(p.dataUrl)).blob());
+          camp.photos.push({ src: path, caption: p.caption || '合宿のようす' });
+        }
+        pending = [];
+        how = await saveFile('data/camp.js', 'CAMP_DATA', camp, '合宿写真を更新');
+        renderPhotos();
+      }
+      log(how === 'github'
+        ? 'GitHubに保存しました。公開サイトには1〜3分ほどで反映されます。'
+        : 'ファイルをダウンロードしました。\n・news.js / camp.js → data フォルダに上書き\n・写真(.jpg) → images/camp フォルダへ');
+    } catch (e) { log('保存に失敗しました：' + e.message, true); }
+    b.disabled = false;
+  });
+
+  // ---------- 設定 ----------
+  function fillSettings() { const c = cfg(); $('sOwner').value = c.owner || ''; $('sRepo').value = c.repo || ''; $('sBranch').value = c.branch || 'main'; $('sToken').value = c.token || ''; }
+  $('sSave').onclick = async () => {
+    localStorage.setItem('sic-gh', JSON.stringify({ owner: $('sOwner').value.trim(), repo: $('sRepo').value.trim(), branch: $('sBranch').value.trim() || 'main', token: $('sToken').value.trim() }));
+    updateMode();
+    try { const f = await gh('index.html'); log(f ? '接続できました！保存ボタンでGitHubへ直接反映されます。' : 'リポジトリに index.html が見つかりません。', !f); }
+    catch (e) { log('接続に失敗しました：' + e.message, true); }
+  };
+  $('sClear').onclick = () => { if (confirm('このブラウザからGitHub設定を削除しますか？')) { localStorage.removeItem('sic-gh'); fillSettings(); updateMode(); log('設定を削除しました'); } };
+  $('sLoad').onclick = async () => {
+    if (!ghReady()) return log('先にGitHub連携を設定してください', true);
+    try {
+      const n = await gh('data/news.js'), c = await gh('data/camp.js');
+      if (n) news = parseDataJs(unb64utf8(n.content));
+      if (c) camp = parseDataJs(unb64utf8(c.content));
+      renderNews(); fillGuide(); renderPhotos(); log('GitHubから最新データを読み込みました');
+    } catch (e) { log('読み込みに失敗しました：' + e.message, true); }
+  };
+
+  renderNews(); fillGuide(); renderPhotos(); fillSettings(); updateMode();
+  if (ghReady()) $('sLoad').click(); // GitHub上の最新データで上書き事故を防ぐ
+})();
+</script>
+</body>
+</html>

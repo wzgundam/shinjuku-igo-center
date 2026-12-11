@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新宿囲碁センター｜新宿駅南口徒歩3分の碁会所・囲碁教室</title>
+  <meta name="description" content="新宿駅南口から徒歩3分の碁会所「新宿囲碁センター」。初心者から高段者まで、対局・指導碁・囲碁教室を楽しめます。代表は元東京都名人・本因坊の滝沢千晴。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23222'/><circle cx='36' cy='36' r='10' fill='%23666'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-stones" aria-hidden="true"><i class="b"></i><i class="w"></i></span>
+      <span class="logo-text">新宿囲碁センター<small>SHINJUKU IGO CENTER</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="#about">センターについて</a></li>
+        <li><a href="#price">料金・営業時間</a></li>
+        <li><a href="#classes">囲碁教室</a></li>
+        <li><a href="#camp">囲碁合宿</a></li>
+        <li><a href="#teacher">滝沢千晴先生</a></li>
+        <li><a href="#gallery">館内の様子</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="tel:0333494977" class="nav-tel">☎ 03-3349-4977</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== ヒーロー ===== -->
+<section class="hero">
+  <div class="hero-board" aria-hidden="true">
+    <svg viewBox="0 0 380 380" class="board-svg" id="heroBoard"></svg>
+  </div>
+  <div class="container hero-content">
+    <p class="hero-sub">新宿駅南口から徒歩3分の碁会所</p>
+    <h1 class="hero-title">碁を愛する方も、<br>これから習いたい方も。</h1>
+    <p class="hero-lead">明るく清潔な対局室で、気軽に一局。<br>初心者から高段者まで、指導碁・囲碁教室も充実しています。</p>
+    <div class="hero-buttons">
+      <a href="#price" class="btn btn-primary">料金・営業時間を見る</a>
+      <a href="#access" class="btn btn-outline">アクセス</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== お知らせ ===== -->
+<section class="news">
+  <div class="container">
+    <div class="news-box">
+      <h2 class="news-title">お知らせ</h2>
+      <!-- お知らせの内容は data/news.js で管理（admin.html から更新できます） -->
+      <ul class="news-list" id="newsList">
+        <li><time>随時</time><span class="tag tag-green">教室</span>囲碁教室の空き状況・体験については、お電話でお気軽にお問い合わせください。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== センターについて ===== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">ABOUT</span>
+      <h2 class="section-title">新宿囲碁センターについて</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>新宿囲碁センターは、JR新宿駅南口からすぐ、西新宿ユニオンビル10階にある碁会所です。2005年の開設以来、たくさんの囲碁ファンに親しまれてきました。</p>
+        <p>窓の大きな明るい対局室には、手入れの行き届いた碁盤・碁石と、解説用の大盤を複数ご用意。ふらっと立ち寄っての対局はもちろん、プロ棋士やインストラクターによるさまざまな囲碁教室の会場としてもご利用いただいています。</p>
+        <p>夕方からは大学囲碁部の練習場としても使われ、幅広い世代が碁盤を囲む、にぎやかで温かい場所です。</p>
+      </div>
+      <figure class="about-photo">
+        <img src="images/room4.jpg" alt="新宿囲碁センターの明るい対局室" loading="lazy">
+      </figure>
+    </div>
+
+    <ul class="feature-list">
+      <li class="feature">
+        <div class="feature-icon">🚉</div>
+        <h3>駅から徒歩3分</h3>
+        <p>JR新宿駅南口からすぐ。お仕事帰りやお買い物ついでにも立ち寄りやすい立地です。</p>
+      </li>
+      <li class="feature">
+        <div class="feature-icon">🔰</div>
+        <h3>初心者も大歓迎</h3>
+        <p>入門・級位者から有段者まで。レベルに合わせた教室・指導碁をご案内します。</p>
+      </li>
+      <li class="feature">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>指導碁・教室が充実</h3>
+        <p>代表・滝沢千晴をはじめ、プロ・アマの先生方が多数指導しています。</p>
+      </li>
+      <li class="feature">
+        <div class="feature-icon">✨</div>
+        <h3>明るく清潔な館内</h3>
+        <p>大盤・荷物置き場・コート掛けを完備。トイレは男女別です。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 料金・営業時間 ===== -->
+<section class="section section-wood" id="price">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">PRICE &amp; HOURS</span>
+      <h2 class="section-title">料金・営業時間</h2>
+    </div>
+
+    <div class="price-grid">
+      <div class="card">
+        <h3 class="card-title"><span class="stone-dot b"></span>お席料（お一人様）</h3>
+        <table class="price-table">
+          <tbody>
+            <tr><th>一般</th><td>1,300<small>円</small></td></tr>
+            <tr><th>女性・学生</th><td>1,100<small>円</small></td></tr>
+            <tr><th>団体割引（5名以上）</th><td>1,100<small>円</small></td></tr>
+            <tr><th>夜間割引（18時以降）</th><td>900<small>円</small></td></tr>
+            <tr><th>当センター主催の教室会員</th><td>1,000<small>円</small></td></tr>
+            <tr class="highlight"><th>回数券（11枚綴）</th><td>13,000<small>円</small></td></tr>
+          </tbody>
+        </table>
+        <p class="note">※料金は変更になる場合があります。最新の料金は店頭でご確認ください。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title"><span class="stone-dot w"></span>営業時間</h3>
+        <table class="hours-table">
+          <thead>
+            <tr><th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th class="sun">日</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>12:00〜18:00</th><td><span class="on">●</span></td><td>－</td><td>－</td><td><span class="on">●</span></td><td>－</td><td>－</td><td><span class="on">●</span></td></tr>
+            <tr><th>12:00〜21:00</th><td>－</td><td><span class="on">●</span></td><td><span class="on">●</span></td><td>－</td><td><span class="on">●</span></td><td><span class="on">●</span></td><td>－</td></tr>
+          </tbody>
+        </table>
+        <ul class="hours-summary">
+          <li><strong>月・木・日</strong> 12:00〜18:00</li>
+          <li><strong>火・水・金・土</strong> 12:00〜21:00</li>
+        </ul>
+        <p class="note">※祝日・年末年始の営業はお問い合わせください。<br>※教室開催日は時間が異なる場合があります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 囲碁教室 ===== -->
+<section class="section" id="classes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">CLASSES</span>
+      <h2 class="section-title">囲碁教室・指導碁</h2>
+      <p class="section-lead">新宿囲碁センターでは、代表の滝沢千晴による教室のほか、<br class="pc">プロ棋士・インストラクターによるさまざまな教室が開かれています。</p>
+    </div>
+
+    <div class="class-grid">
+      <article class="class-card">
+        <div class="class-label">センター主催</div>
+        <h3>滝沢囲碁教室</h3>
+        <dl>
+          <dt>開催</dt><dd>月曜〜木曜（5グループ）</dd>
+          <dt>講師</dt><dd>滝沢千晴（新宿囲碁センター代表）</dd>
+          <dt>対象</dt><dd>級位者〜有段者（置碁で指導）</dd>
+        </dl>
+        <p>多面打ちの指導碁のあと、一人ずつ初手から並べ直して丁寧に手直し。細かい石の接触よりも「石の流れ・方向」を重視した、実戦に生きる指導が好評です。</p>
+      </article>
+
+      <article class="class-card">
+        <div class="class-label label-green">どなたでも</div>
+        <h3>滝沢教室 囲碁交流会</h3>
+        <dl>
+          <dt>開催</dt><dd>祝日など（不定期）</dd>
+          <dt>参加費</dt><dd>1,100円</dd>
+          <dt>内容</dt><dd>ハンデ戦 3回戦</dd>
+        </dl>
+        <p>教室生以外の方もご参加いただける交流会です。いろいろな方と打てる、よい機会になります。開催日はセンター内掲示でお知らせします。</p>
+      </article>
+
+      <article class="class-card">
+        <div class="class-label label-blue">各種教室</div>
+        <h3>プロ棋士・講師の囲碁教室</h3>
+        <dl>
+          <dt>開催</dt><dd>曜日・時間帯は教室ごとに異なります</dd>
+          <dt>対象</dt><dd>入門〜高段者まで幅広く</dd>
+        </dl>
+        <p>当センターは多くの先生方の教室会場となっています。入口・10階エレベーター前に教室案内を掲示していますので、ぜひご覧ください。</p>
+      </article>
+
+      <article class="class-card">
+        <div class="class-label label-orange">イベント</div>
+        <h3>浅間温泉 囲碁合宿</h3>
+        <dl>
+          <dt>開催</dt><dd>毎年 4月（春）・10月（秋）</dd>
+          <dt>場所</dt><dd>長野県松本市 浅間温泉</dd>
+        </dl>
+        <p>指導碁・囲碁講座・自由対局に温泉とおいしいごはん。2泊3日の楽しい合宿です。<a href="#camp">詳しくはこちら →</a></p>
+      </article>
+    </div>
+
+    <div class="cta-box">
+      <p>「どの教室が自分に合う？」「体験してみたい」など、<br class="pc">ご希望をお伝えいただければ、ぴったりの教室をご提案します。</p>
+      <a href="tel:0333494977" class="btn btn-primary btn-lg">☎ 03-3349-4977 に電話する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 囲碁合宿 ===== -->
+<section class="section section-camp" id="camp">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">GO CAMP</span>
+      <h2 class="section-title">浅間温泉 囲碁合宿</h2>
+      <p class="section-lead">毎年 <strong>4月</strong> と <strong>10月</strong> の年2回、長野県松本市の浅間温泉で<br class="pc">滝沢囲碁教室の合宿を開催しています。2026年秋で <strong>第15回</strong> を迎えました。</p>
+    </div>
+
+    <div class="season-grid">
+      <div class="season spring">
+        <span class="season-month">4<small>月</small></span>
+        <div><h3>春季合宿</h3><p>新緑の信州で、桜の季節の温泉と碁を満喫。</p></div>
+      </div>
+      <div class="season autumn">
+        <span class="season-month">10<small>月</small></span>
+        <div><h3>秋季合宿</h3><p>紅葉の浅間温泉で、厚岸のカキとじっくり一局。</p></div>
+      </div>
+    </div>
+
+    <div id="campNext"></div>
+
+    <ul class="camp-points">
+      <li><span>🎓</span><h4>指導碁を2〜4局</h4><p>滝沢先生の指導碁に加え、センターの七段の強豪からも指導が受けられます。</p></li>
+      <li><span>🌙</span><h4>夜の囲碁講座</h4><p>夕食後は滝沢先生の囲碁講座。大盤解説でじっくり学べます。</p></li>
+      <li><span>⚫</span><h4>自由対局し放題</h4><p>誰とでも、何局でも。参加者同士でリーグ戦も盛り上がります。</p></li>
+      <li><span>♨️</span><h4>源泉かけ流し温泉</h4><p>温泉は24時間いつでも入浴OK。対局の疲れもすっきり。</p></li>
+      <li><span>🦪</span><h4>北海道厚岸産カキ</h4><p>カキフライに殻つきカキ。これを目当てに参加する方も！</p></li>
+      <li><span>🍚</span><h4>手作りの朝食・信州そば</h4><p>心のこもった朝食と、お昼は信州そばのお店へ。</p></li>
+    </ul>
+
+    <div class="camp-guide card" id="campGuide"></div>
+
+    <h3 class="camp-sub-title">合宿のようす</h3>
+    <div class="gallery camp-gallery" id="campGallery"></div>
+
+    <div class="cta-box">
+      <p>土曜泊・日曜泊の1泊参加や、日帰り参加も大歓迎です。<br class="pc">参加のご希望・お問い合わせは新宿囲碁センターまで。</p>
+      <a href="tel:0333494977" class="btn btn-primary btn-lg">☎ 03-3349-4977 に電話する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 滝沢千晴先生 ===== -->
+<section class="section section-light" id="teacher">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">TEACHER</span>
+      <h2 class="section-title">代表・講師紹介</h2>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-photos">
+        <figure class="teacher-main">
+          <img src="images/takizawa.jpg" alt="滝沢千晴先生" loading="lazy">
+        </figure>
+        <figure class="teacher-sub">
+          <img src="images/takizawa_shidou.jpg" alt="新宿囲碁センターで指導碁を打つ滝沢先生" loading="lazy">
+          <figcaption>センターでの指導碁風景</figcaption>
+        </figure>
+      </div>
+
+      <div class="teacher-body">
+        <p class="teacher-role">新宿囲碁センター代表／新宿囲碁学校代表</p>
+        <h3 class="teacher-name">滝沢 千晴 <span>Chiharu Takizawa</span></h3>
+        <ul class="teacher-tags">
+          <li>元東京都名人</li>
+          <li>元東京都本因坊</li>
+          <li>中央大学囲碁部OB</li>
+          <li>日本福祉囲碁協会 相談役</li>
+        </ul>
+
+        <blockquote class="teacher-quote">「目標達成の秘訣は、<br>やめないこと。」</blockquote>
+
+        <p>長野県出身。地方棋士として囲碁普及に尽くした父・滝澤忠が営む碁会所で、幼い頃から碁石に囲まれて育ちました。中央大学囲碁部で腕を磨き、アマ名人戦・アマ本因坊戦の東京都代表、世界アマ東京大会優勝など、通算20数回の優勝を誇るアマチュア強豪です。</p>
+        <p>学生時代から都内の碁会所で指導碁を担当し、指導歴は30年以上。時には厳しく、時には励ましながら、囲碁の楽しさと奥深さを伝えています。</p>
+
+        <h4 class="history-title">略歴</h4>
+        <ol class="history">
+          <li><span class="year">1964年</span><p>長野県に生まれる。父・滝澤忠（日本棋院 地方棋士）の碁会所で育つ</p></li>
+          <li><span class="year">大学時代</span><p>中央大学囲碁部で活躍。学生時代から新宿・銀座・池袋・神田・高田馬場などの碁会所で指導碁を担当</p></li>
+          <li><span class="year">戦績</span><p>アマ名人戦・アマ本因坊戦 東京都代表／世界アマ選手権 東京大会優勝 など、優勝は通算20数回</p></li>
+          <li><span class="year">プロアマ戦</span><p>IBM早碁オープン、アコム杯などプロアマ・オープン戦に出場。プロ棋士とも1目半・半目差の熱戦を演じる</p></li>
+          <li><span class="year">2005年</span><p>新宿囲碁センターを開設、代表に就任</p></li>
+          <li><span class="year">2018年</span><p>日本福祉囲碁協会 相談役に就任。協会員への指導碁も担当</p></li>
+          <li><span class="year">現在</span><p>滝沢囲碁教室（月〜木）を主宰。囲碁交流会・合宿なども企画し、囲碁の普及に努める</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ギャラリー ===== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">GALLERY</span>
+      <h2 class="section-title">館内の様子</h2>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/room4.jpg" alt="広々とした対局室" loading="lazy"><figcaption>広々とした対局室</figcaption></figure>
+      <figure><img src="images/room1.jpg" alt="対局を楽しむお客様" loading="lazy"><figcaption>窓際の明るい対局席</figcaption></figure>
+      <figure><img src="images/room2.jpg" alt="教室での指導碁" loading="lazy"><figcaption>教室・指導碁の様子</figcaption></figure>
+      <figure><img src="images/room3.jpg" alt="真剣勝負の一局" loading="lazy"><figcaption>真剣勝負の一局</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== アクセス ===== -->
+<section class="section section-wood" id="access">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-en">ACCESS</span>
+      <h2 class="section-title">アクセス</h2>
+    </div>
+    <div class="access-grid">
+      <div class="card access-info">
+        <dl class="info-list">
+          <dt>施設名</dt><dd>新宿囲碁センター</dd>
+          <dt>住所</dt><dd>〒160-0023<br>東京都新宿区西新宿1-18-6<br>西新宿ユニオンビル 10階</dd>
+          <dt>電話</dt><dd><a href="tel:0333494977" class="tel-link">03-3349-4977</a></dd>
+          <dt>最寄駅</dt><dd>JR新宿駅 南口 徒歩約3分</dd>
+        </dl>
+        <h3 class="route-title">駅からの道順</h3>
+        <ol class="route">
+          <li>JR新宿駅 <strong>南口</strong>を出て右へ進みます。</li>
+          <li><strong>甲州街道</strong>の信号を渡り、まっすぐ進みます。</li>
+          <li>最初の小道を<strong>右</strong>に入ると、左手に「西新宿ユニオンビル」があります。</li>
+          <li>エレベーターで<strong>10階</strong>へお上がりください。</li>
+        </ol>
+        <p class="note">※近くにソフマップ・マツモトキヨシがあります。</p>
+      </div>
+      <div class="map">
+        <iframe title="新宿囲碁センターの地図" src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-18-6&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== お問い合わせ ===== -->
+<section class="contact">
+  <div class="container">
+    <h2>まずはお気軽にお電話ください</h2>
+    <p>見学・体験・教室のご相談など、なんでもどうぞ。</p>
+    <a href="tel:0333494977" class="contact-tel">☎ 03-3349-4977</a>
+    <p class="contact-small">営業時間内（12:00〜）におかけください</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-logo">新宿囲碁センター</p>
+      <p>〒160-0023 東京都新宿区西新宿1-18-6 西新宿ユニオンビル10F<br>TEL 03-3349-4977</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="http://www.igoschool.net/" target="_blank" rel="noopener">新宿囲碁学校</a></li>
+      <li><a href="#top">ページの先頭へ ↑</a></li>
+    </ul>
+  </div>
+  <p class="copyright">© <span id="year"></span> Shinjuku Igo Center</p>
+</footer>
+
+<a href="#top" class="to-top" aria-label="ページの先頭へ">↑</a>
+
+<script src="data/news.js"></script>
+<script src="data/camp.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
