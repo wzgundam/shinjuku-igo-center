@@ -279,6 +279,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .guide-notes { background: var(--kaya-light); border-radius: 10px; padding: .9em 1.2em; margin-bottom: 1.6em; font-size: .9rem; }
 .guide-notes li::before { content: "☆ "; color: var(--kaya-dark); }
 .guide-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2em; }
+.guide-cols.single { grid-template-columns: 1fr; }
 .guide-cols h4 { font-family: var(--mincho); font-size: 1.1rem; margin: 0 0 .6em; }
 .schedule { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .schedule th { text-align: left; white-space: nowrap; color: var(--green-dark); padding: .35em .6em .35em 0; vertical-align: top; width: 6.5em; }

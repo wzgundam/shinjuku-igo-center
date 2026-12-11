@@ -73,17 +73,18 @@
         `<tr${r.day ? ' class="day-start"' : ''}><th>${esc(r.day)}</th><td class="time">${esc(r.time)}</td><td>${esc(r.text)}</td></tr>`).join('');
       box.innerHTML =
         `<div class="guide-head"><span class="guide-status ${stClass}">${esc(stLabel)}</span><h3>${esc(g.title)}</h3></div>` +
+        // 空の項目は見出しごと表示しない
         `<dl class="guide-info">` +
-          `<dt>日時</dt><dd>${esc(g.date)}</dd>` +
-          `<dt>会場</dt><dd>${esc(g.place)}<br><small>${esc(g.address)}${g.placeTel ? `（TEL ${esc(g.placeTel)}）` : ''}</small></dd>` +
-          `<dt>参加費</dt><dd><ul class="dot-list">${list(g.fees)}</ul></dd>` +
+          (g.date ? `<dt>日時</dt><dd>${esc(g.date)}</dd>` : '') +
+          (g.place || g.address ? `<dt>会場</dt><dd>${esc(g.place)}<br><small>${esc(g.address)}${g.placeTel ? `（TEL ${esc(g.placeTel)}）` : ''}</small></dd>` : '') +
+          (g.fees && g.fees.length ? `<dt>参加費</dt><dd><ul class="dot-list">${list(g.fees)}</ul></dd>` : '') +
         `</dl>` +
         (g.notes && g.notes.length ? `<ul class="guide-notes">${list(g.notes)}</ul>` : '') +
-        `<div class="guide-cols">` +
-          `<div><h4>日程</h4><table class="schedule">${rows}</table></div>` +
-          `<div><h4>交通アクセス</h4><ul class="dot-list">${list(g.access)}</ul>` +
-          (g.address ? `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.address + ' ' + g.place)}">地図を開く</a>` : '') +
-          `</div>` +
+        `<div class="guide-cols${rows ? '' : ' single'}">` +
+          (rows ? `<div><h4>日程</h4><table class="schedule">${rows}</table></div>` : '') +
+          (g.access && g.access.length ? `<div><h4>交通アクセス</h4><ul class="dot-list">${list(g.access)}</ul>` +
+            (g.address ? `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.address + ' ' + g.place)}">地図を開く</a>` : '') +
+            `</div>` : '') +
         `</div>`;
     }
 
