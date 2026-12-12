@@ -45,7 +45,11 @@ images/           … 写真
 | ファイル | 出典 |
 |---|---|
 | images/room1〜4.jpg, logo_official.png, hours_official.png | 新宿囲碁センター旧公式サイト（igo-center.jimdofree.com） |
-| images/takizawa.jpg | 囲碁94ブログ「滝沢千晴先生 還暦祝（新宿）」 |
-| images/takizawa_shidou.jpg | 囲碁94ブログ「新宿区 新宿囲碁センター」 |
+| images/takizawa_profile.jpg | Gemini で生成した画像（代表・講師紹介で使用中） |
+| images/takizawa.jpg | 囲碁94ブログ「滝沢千晴先生 還暦祝（新宿）」 https://igo94.blog.jp/archives/36596130.html（現在は未使用） |
+| images/takizawa_go.jpg | 上の写真の背景を差し替えたもの（現在は未使用） |
+| images/room_about.jpg | 提供画像 room4_hennkou.jpeg（「新宿囲碁センターについて」で使用中） |
+| images/takizawa_shidou2.jpg | 提供画像 takizawa_shidou_hennkou.jpeg（「センターでの指導碁風景」で使用中） |
+| images/takizawa_shidou.jpg | 囲碁94ブログ「ボランティア 滝沢千晴・相談役」 https://igo94.blog.jp/archives/39711302.html |
 
 

@@ -310,7 +310,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .teacher { display: grid; grid-template-columns: 400px 1fr; gap: 3.5em; align-items: start; }
 .teacher-photos { position: sticky; top: 100px; }
 .teacher-main { margin: 0; }
-.teacher-main img { border-radius: 50% 50% var(--radius) var(--radius); aspect-ratio: 4/4.4; object-fit: cover; object-position: 55% 30%; box-shadow: var(--shadow); border: 8px solid #fff; }
+.teacher-main img { border-radius: 50% 50% var(--radius) var(--radius); aspect-ratio: 4/4.4; object-fit: cover; object-position: 50% 15%; box-shadow: var(--shadow); border: 8px solid #fff; }
 .teacher-sub { margin: 1.4em 0 0; }
 .teacher-sub img { border-radius: 12px; box-shadow: var(--shadow); }
 .teacher-sub figcaption { font-size: .8rem; color: var(--muted); text-align: center; margin-top: .4em; }
