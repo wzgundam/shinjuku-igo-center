@@ -115,6 +115,19 @@
   }, { threshold: 0.12 });
   targets.forEach(t => io.observe(t));
 
+  // ---- 「ページの先頭へ」リンク ----
+  // #top は画面上部に固定したヘッダーなので、アンカー移動ではスクロールしない端末がある。
+  // そのため JS で確実に一番上までスクロールさせる。
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href="#top"]').forEach(a =>
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.body.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }));
+
   // ---- トップへ戻るボタン ----
   const toTop = document.querySelector('.to-top');
   window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 600), { passive: true });

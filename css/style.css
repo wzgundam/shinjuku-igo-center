@@ -20,6 +20,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+/* スマホで横にスクロールして右側に余白が出るのを防ぐ（clip は sticky ヘッダーを壊さない） */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 body {
   margin: 0;
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -49,8 +52,15 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ---------- ヘッダー ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
   border-bottom: 1px solid #f0e6cf;
+}
+/* すりガラス効果は疑似要素に付ける。
+   ヘッダー本体に backdrop-filter を付けると、中のメニュー（position: fixed）が
+   画面ではなくヘッダー基準で配置され、画面の下まで覆えなくなるため。 */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; height: 68px; }
 .logo { display: flex; align-items: center; gap: .7em; text-decoration: none; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
@@ -78,11 +88,18 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 
 @media (max-width: 1240px) {
   .nav-toggle { display: block; }
+  /* メニューは開くと画面の下端までを覆い、後ろのページを見せない・触らせない */
   .global-nav {
-    position: fixed; top: 68px; left: 0; right: 0; background: #fff;
-    max-height: 0; overflow: hidden; transition: max-height .35s; box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    position: fixed; top: 68px; left: 0; right: 0; bottom: 0; background: #fff;
+    visibility: hidden; opacity: 0; transform: translateY(-12px);
+    transition: opacity .3s, transform .3s, visibility 0s linear .3s;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   }
-  .nav-open .global-nav { max-height: 480px; }
+  .nav-open .global-nav { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .3s, visibility 0s; }
+  /* メニュー表示中は後ろのページをスクロールさせない。
+     body に overflow を付けると固定ヘッダー（sticky）が消えるため html 側で止める */
+  html:has(> body.nav-open) { overflow: hidden; }
+  .nav-open .to-top { opacity: 0; pointer-events: none; }
   .global-nav ul { flex-direction: column; gap: 0; padding: .5em 0 1.2em; }
   .global-nav li { width: 100%; text-align: center; }
   .global-nav a { display: block; padding: .8em; }
@@ -185,6 +202,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .feature p { font-size: .9rem; margin: 0; color: #555; line-height: 1.75; }
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; }
+  .about-photo::before { inset: 12px -8px -12px 8px; } /* 画面の右端からはみ出さない */
   .feature-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 520px) { .feature-list { grid-template-columns: 1fr; } }
