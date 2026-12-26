@@ -65,7 +65,9 @@
     }
 
     const g = camp.guide, box = document.getElementById('campGuide');
-    if (box && g) {
+    // 終了した合宿の案内は表示しない（次回の案内を「募集中」「準備中」にすると表示されます）
+    if (box && (!g || !g.title || g.status === '終了')) box.remove();
+    else if (box && g) {
       const stClass = { '募集中': 'st-open', '準備中': 'st-prep', '終了': 'st-done' }[g.status] || 'st-prep';
       const stLabel = g.status === '終了' ? '開催済み（前回のご案内）' : g.status;
       const list = arr => (arr || []).map(x => `<li>${esc(x)}</li>`).join('');
